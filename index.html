@@ -13,7 +13,6 @@
             font-family: 'SolaimanLipi', Arial, sans-serif;
         }
 
-        /* মূল বডি ও ব্যাকগ্রাউন্ড লেয়ার */
         body {
             background-color: #f4f6f9;
             color: #333;
@@ -41,7 +40,6 @@
             z-index: 1;
         }
 
-        /* হেডার স্টাইল */
         header {
             background: #ffffff;
             padding: 15px 20px;
@@ -72,7 +70,6 @@
             padding: 0 15px;
         }
 
-        /* হোমপেজের প্রধান শিরোনাম ডিজাইন */
         .hero-title-box {
             text-align: center;
             margin-bottom: 25px;
@@ -109,7 +106,6 @@
             color: #444;
         }
 
-        /* পেজ সেকশন ম্যানেজমেন্ট */
         .page-section {
             display: none;
         }
@@ -117,7 +113,6 @@
             display: block;
         }
 
-        /* হোমপেজ বাটনগুলোর আকর্ষণীয় ও ইউনিক ডিজাইন */
         .home-buttons {
             display: flex;
             flex-direction: column;
@@ -147,7 +142,6 @@
             background: linear-gradient(135deg, #117a65, #148f77);
         }
 
-        /* ব্যাক বাটন স্টাইল */
         .back-btn {
             background: linear-gradient(135deg, #5a6268, #6c757d);
             margin-bottom: 25px;
@@ -160,7 +154,6 @@
             background: linear-gradient(135deg, #4e555b, #5a6268);
         }
 
-        /* গ্যালারি গ্রিড */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -198,7 +191,6 @@
             text-decoration: underline;
         }
 
-        /* ফুলস্ক্রিন লাইটবক্স প্রিভিউ (বাটন ছাড়া, শুধু মাউস স্ক্রল ও টাচ জুম সুবিধা সহ) */
         #modal {
             display: none;
             position: fixed;
@@ -210,7 +202,7 @@
             background-color: rgba(0, 0, 0, 0.95);
             justify-content: center;
             align-items: center;
-            overflow: auto; /* মাউস স্ক্রল এবং টাচ করে জুম/প্যান করার জন্য */
+            overflow: auto;
         }
         #modal img {
             max-width: 90%;
@@ -242,7 +234,6 @@
             background: rgba(255,255,255,0.2);
         }
 
-        /* মোবাইল রেস্পন্সিভ অপ্টিমাইজেশন */
         @media(min-width: 768px) {
             .home-buttons {
                 flex-direction: row;
@@ -265,10 +256,12 @@
 </head>
 <body>
 
+    <!-- ব্যাকগ্রাউন্ড অডিও (ট্যাগটি সম্পূর্ণ হাইড করা আছে এবং ব্রাউজারে এন্ট্রি করার সাথে সাথে সয়ংক্রিয়ভাবে চালু হওয়ার কোড যুক্ত) -->
+    <audio id="bg-music" src="song.mp3" loop style="display: none;"></audio>
+
     <div class="bg-overlay"></div>
 
     <div class="content-wrapper">
-        <!-- হেডার সেকশন -->
         <header>
             <img src="ncp-logo.png" alt="NCP Logo">
             <h1>জাতীয় নাগরিক পার্টি (এনসিপি), নাইক্ষ্যংছড়ি উপজেলা শাখা</h1>
@@ -276,10 +269,7 @@
 
         <div class="container">
 
-            <!-- ১. হোম পেইজ -->
             <div id="home-page" class="page-section active">
-                
-                <!-- বড় এবং আকর্ষণীয় হেডিং সেকশন -->
                 <div class="hero-title-box">
                     <h2>জাতীয় নাগরিক পার্টি</h2>
                     <h3>নাইক্ষ্যংছড়ি উপজেলা শাখা</h3>
@@ -296,21 +286,18 @@
                 </div>
             </div>
 
-            <!-- ২. নির্বাচনী প্রচারণা পেইজ -->
             <div id="campaign-page" class="page-section">
                 <button class="btn back-btn" onclick="showPage('home-page')">← হোম পেজে ফিরে যান</button>
                 <h2 style="margin-bottom: 15px; color: #0b5345; text-shadow: 0 1px 1px #fff;">সুজা উদ্দিন নির্বাচনী প্রচারণা</h2>
                 <div class="gallery-grid" id="campaign-gallery"></div>
             </div>
 
-            <!-- ৩. ইউনিয়ন কমিটি সমূহ পেইজ -->
             <div id="committee-page" class="page-section">
                 <button class="btn back-btn" onclick="showPage('home-page')">← হোম পেজে ফিরে যান</button>
                 <h2 style="margin-bottom: 15px; color: #0b5345; text-shadow: 0 1px 1px #fff;">নাইক্ষ্যংছড়ি উপজেলা এনসিপি-ইউনিয়ন কমিটি সমূহ</h2>
                 <div class="gallery-grid" id="committee-gallery"></div>
             </div>
 
-            <!-- ৪. নাইক্ষ্যংছড়ি উপজেলা এনসিপি পেইজ -->
             <div id="sub-ncp-page" class="page-section">
                 <button class="btn back-btn" onclick="showPage('home-page')">← হোম পেজে ফিরে যান</button>
                 <h2 style="margin-bottom: 15px; color: #0b5345; text-shadow: 0 1px 1px #fff;">নাইক্ষ্যংছড়ি উপজেলা এনসিপি</h2>
@@ -320,15 +307,12 @@
         </div>
     </div>
 
-    <!-- ফুলস্ক্রিন ইমেজ প্রিভিউ (মাউস স্ক্রল ও টাচ জুম সুবিধাসহ) -->
     <div id="modal" onclick="closeModal(event)">
         <span class="close-modal" onclick="closeModalDirect()">&times;</span>
         <img id="modal-img" src="" alt="Fullscreen Preview" onclick="event.stopPropagation()">
     </div>
 
     <script>
-        /* অন-পেজ JS */
-        
         function showPage(pageId) {
             const sections = document.querySelectorAll('.page-section');
             sections.forEach(sec => sec.classList.remove('active'));
@@ -336,7 +320,6 @@
             window.scrollTo(0, 0);
         }
 
-        // ডাইনামিক গ্যালারি লোডার
         function loadDynamicGallery(containerId, prefix, totalImages) {
             const container = document.getElementById(containerId);
             container.innerHTML = '';
@@ -360,9 +343,31 @@
             loadDynamicGallery('campaign-gallery', 'i', 150); 
             loadDynamicGallery('committee-gallery', 'c', 150); 
             loadDynamicGallery('sub-ncp-gallery', 'n', 150);  
+
+            // ব্যাকগ্রাউন্ডে স্বয়ংক্রিয়ভাবে মিউজিক প্লে করার স্ক্রিপ্ট
+            const music = document.getElementById('bg-music');
+            
+            // ব্রাউজারের পলিসি বাইপাস করতে প্রথম ক্লিকেই ব্যাকগ্রাউন্ড মিউজিক চালু করার লজিক
+            let playAudio = function() {
+                music.play().then(() => {
+                    // একবার চালু হলে ইভেন্ট রিমুভ করে দেওয়া
+                    document.removeEventListener('click', playAudio);
+                    document.removeEventListener('keydown', playAudio);
+                    document.removeEventListener('touchstart', playAudio);
+                }).catch(e => {
+                    console.log("Autoplay waiting for interaction");
+                });
+            };
+
+            // নিজে থেকেই একবার প্লে করার চেষ্টা করা
+            music.play().catch(() => {
+                // ব্রাউজার ব্লক করলে ভিজিটর স্ক্রিনে যেকোনো জায়গায় প্রথম ক্লিক, টাচ বা কিবোর্ড চাপলেই অটো চালু হয়ে যাবে
+                document.addEventListener('click', playAudio);
+                document.addEventListener('keydown', playAudio);
+                document.addEventListener('touchstart', playAudio);
+            });
         };
 
-        // মডাল ও জুম কন্ট্রোল (মাউস স্ক্রল ও টাচ জুম সমর্থন করে)
         const modal = document.getElementById('modal');
         const modalImg = document.getElementById('modal-img');
         let scale = 1;
@@ -372,7 +377,7 @@
             modalImg.src = imgSrc;
             scale = 1;
             modalImg.style.transform = `scale(${scale})`;
-            document.body.style.overflow = 'hidden'; // পেজ স্ক্রল বন্ধ রাখা
+            document.body.style.overflow = 'hidden';
         }
 
         function closeModalDirect() {
@@ -386,14 +391,13 @@
             }
         }
 
-        // পিসিতে মাউস স্ক্রল ঘুরিয়ে বড়-ছোট করার ফাংশন
         modalImg.addEventListener('wheel', function(e) {
             e.preventDefault();
             if (e.deltaY < 0) {
-                scale += 0.15; // স্ক্রল উপরে করলে জুম ইন
+                scale += 0.15;
             } else {
-                scale -= 0.15; // স্ক্রল নিচে করলে জুম আউট
-                if (scale < 1) scale = 1; // ডিফল্ট সাইজের নিচে ছোট হবে না
+                scale -= 0.15;
+                if (scale < 1) scale = 1;
             }
             modalImg.style.transform = `scale(${scale})`;
         });
