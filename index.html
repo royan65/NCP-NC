@@ -64,6 +64,31 @@
             font-weight: bold;
         }
 
+        /* দৃশ্যমান মিউজিক প্লেয়ার উইজেট */
+        .audio-bar {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: #ffffff;
+            padding: 8px 15px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #0b5345;
+        }
+        .audio-bar span {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #0b5345;
+        }
+        .audio-bar audio {
+            height: 32px;
+            width: 180px;
+        }
+
         .container {
             max-width: 1000px;
             margin: 25px auto;
@@ -256,8 +281,14 @@
 </head>
 <body>
 
-    <!-- ব্যাকগ্রাউন্ড অডিও (ট্যাগটি সম্পূর্ণ হাইড করা আছে এবং ব্রাউজারে এন্ট্রি করার সাথে সাথে সয়ংক্রিয়ভাবে চালু হওয়ার কোড যুক্ত) -->
-    <audio id="bg-music" src="song.mp3" loop style="display: none;"></audio>
+    <!-- নিচে স্ক্রিনের কোণায় দৃশ্যমান স্ট্যান্ডার্ড অডিও প্লেয়ার -->
+    <div class="audio-bar">
+        <span>🎶 ব্যাকগ্রাউন্ড গান:</span>
+        <audio controls loop>
+            <source src="song.mp3" type="audio/mpeg">
+            আপনার ব্রাউজার অডিও ট্যাগ সমর্থন করে না।
+        </audio>
+    </div>
 
     <div class="bg-overlay"></div>
 
@@ -343,29 +374,6 @@
             loadDynamicGallery('campaign-gallery', 'i', 150); 
             loadDynamicGallery('committee-gallery', 'c', 150); 
             loadDynamicGallery('sub-ncp-gallery', 'n', 150);  
-
-            // ব্যাকগ্রাউন্ডে স্বয়ংক্রিয়ভাবে মিউজিক প্লে করার স্ক্রিপ্ট
-            const music = document.getElementById('bg-music');
-            
-            // ব্রাউজারের পলিসি বাইপাস করতে প্রথম ক্লিকেই ব্যাকগ্রাউন্ড মিউজিক চালু করার লজিক
-            let playAudio = function() {
-                music.play().then(() => {
-                    // একবার চালু হলে ইভেন্ট রিমুভ করে দেওয়া
-                    document.removeEventListener('click', playAudio);
-                    document.removeEventListener('keydown', playAudio);
-                    document.removeEventListener('touchstart', playAudio);
-                }).catch(e => {
-                    console.log("Autoplay waiting for interaction");
-                });
-            };
-
-            // নিজে থেকেই একবার প্লে করার চেষ্টা করা
-            music.play().catch(() => {
-                // ব্রাউজার ব্লক করলে ভিজিটর স্ক্রিনে যেকোনো জায়গায় প্রথম ক্লিক, টাচ বা কিবোর্ড চাপলেই অটো চালু হয়ে যাবে
-                document.addEventListener('click', playAudio);
-                document.addEventListener('keydown', playAudio);
-                document.addEventListener('touchstart', playAudio);
-            });
         };
 
         const modal = document.getElementById('modal');
